@@ -1,0 +1,45 @@
+# MNIST + Improved DDPM 配置文件
+
+# 数据集
+dataset:
+  name: mnist
+  image_size: 28
+  channels: 1
+  data_dir: ./mnist_dataset
+
+# 模型
+model:
+  name: unet
+  hidden_dim: 128  # 更大的模型
+  time_embed_dim: 512
+
+# 扩散过程
+diffusion:
+  name: improved_ddpm
+  num_timesteps: 1000
+  beta_schedule: cosine  # 余弦调度
+  beta_start: 0.0001
+  beta_end: 0.02
+
+# 训练
+training:
+  batch_size: 128
+  num_epochs: 100  # 更多 epoch
+  learning_rate: 0.00005
+  weight_decay: 0.0001
+  lr_scheduler: cosine
+  ema_decay: 0.9999
+  use_kl_loss: false  # 是否使用 KL 损失
+  learn_variance: false  # 是否学习方差
+  device: cuda
+
+# 采样
+sampling:
+  num_samples: 64
+
+# 日志
+logging:
+  log_dir: ./results/mnist_improved_ddpm
+  checkpoint_dir: ./checkpoints/mnist_improved_ddpm
+  sample_interval: 5
+  checkpoint_interval: 10

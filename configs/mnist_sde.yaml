@@ -1,0 +1,47 @@
+# MNIST + Score SDE 配置文件
+
+# 数据集
+dataset:
+  name: mnist
+  image_size: 28
+  channels: 1
+  data_dir: ./mnist_dataset
+
+# 模型
+model:
+  name: ncsnpp
+  num_filters: 128
+  num_scales: 4
+  dropout: 0.1
+
+# SDE
+sde:
+  type: vp  # vp, subvp, ve
+  beta_min: 0.1
+  beta_max: 20
+
+# 训练
+training:
+  name: sde
+  batch_size: 128
+  num_epochs: 100
+  learning_rate: 0.0001
+  weight_decay: 0.0001
+  lr_scheduler: cosine
+  ema_decay: 0.999
+  continuous: true  # 连续时间公式
+  device: cuda
+
+# 采样
+sampling:
+  num_samples: 64
+  num_steps: 1000  # SDE 求解步数
+  snr: 0.16  # 信噪比
+  n_corrector: 1  # 校正器步数
+
+# 日志
+logging:
+  log_dir: ./results/mnist_sde
+  checkpoint_dir: ./checkpoints/mnist_sde
+  sample_interval: 5
+  checkpoint_interval: 10

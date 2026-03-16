@@ -1,0 +1,81 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+
+# Virtual environments
+venv/
+env/
+ENV/
+.venv/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Jupyter Notebook
+.ipynb_checkpoints
+
+# PyTorch
+*.pth
+*.pt
+*.ckpt
+checkpoints/
+*.safetensors
+
+# Dataset - 大型数据集文件
+cifar10_dataset/
+mnist_dataset/
+data/
+datasets/
+*.tar.gz
+*.zip
+
+# 实验结果和日志
+results/
+logs/
+runs/
+wandb/
+*.log
+
+# 智能体配置和本地设置
+.qoder/
+.claude/
+*.local.json
+settings.local.json
+
+# OS
+.DS_Store
+Thumbs.db
+
+# 大型模型文件
+*.h5
+*.pkl
+*.pickle
+models/pretrained/
+pretrained/
+
+# 临时文件
+tmp/
+temp/
+.cache/
